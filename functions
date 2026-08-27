@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVerse 11: Bab 2 - Fungsi | SMA Kelas 11 Matematika</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX CSS & JS for LaTeX Math Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Chart.js for Interactive Function Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .katex-display { margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased custom-scrollbar">
+
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-600 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    <i class="fa-solid font-mono">f(x)</i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg text-slate-900 tracking-tight leading-none">MathVerse <span class="text-brand-600">11</span></h1>
+                    <p class="text-xs text-slate-500 font-medium">Maths Department • SMA Kelas XI</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" id="searchInput" onkeyup="filterSubtopics()" placeholder="Cari subtopik atau rumus..." 
+                           class="w-64 pl-9 pr-4 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                </div>
+                <div class="flex items-center space-x-2 bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-100 text-brand-700 font-semibold text-xs">
+                    <i class="fa-solid fa-trophy text-amber-500"></i>
+                    <span>Skor Latihan: <span id="globalScore">0</span> / 39</span>
+                </div>
+            </div>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-600 hover:text-slate-900 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobileMenu" class="hidden md:hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm" onclick="toggleMobileMenu()">
+        <div class="w-4/5 max-w-sm bg-white h-full p-6 overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-bold text-slate-800">Daftar Subtopik</h2>
+                <button onclick="toggleMobileMenu()"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-2 text-sm" id="mobileNavList">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+
+        <!-- SIDEBAR TOC -->
+        <aside class="w-full md:w-72 flex-shrink-0">
+            <div class="sticky top-24 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                        <span class="text-xs uppercase font-bold tracking-wider text-slate-400">Bab 2: Fungsi</span>
+                        <span class="text-xs bg-brand-100 text-brand-700 font-bold px-2 py-0.5 rounded-full">13 Topik</span>
+                    </div>
+                    
+                    <nav class="space-y-1 max-h-[calc(100vh-220px)] overflow-y-auto custom-scrollbar pr-1" id="desktopNavList">
+                        <!-- Navigation items populated via JavaScript -->
+                    </nav>
+                </div>
+
+                <!-- QUICK INTERACTIVE TOOLS WIDGET -->
+                <div class="bg-gradient-to-br from-slate-900 to-brand-900 text-white rounded-2xl p-4 shadow-lg">
+                    <h3 class="font-bold text-sm mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Tool Interaktif
+                    </h3>
+                    <p class="text-xs text-slate-300 mb-3">Eksplorasi konsep fungsi secara nyata dengan pembuat grafik & mesin fungsi!</p>
+                    <a href="#tool-playground" class="block text-center py-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs rounded-xl shadow transition">
+                        Buka Visualizer Lab
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 space-y-10 min-w-0">
+
+            <!-- HERO HEADER -->
+            <section class="bg-gradient-to-r from-brand-700 via-brand-800 to-accent-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-white text-9xl font-mono font-black select-none pointer-events-none">
+                    f(x)
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold text-brand-100 mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i> Matematika Lanjut • SMA Kelas 11
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Bab 2: Konsep & Analisis Fungsi
+                    </h1>
+                    <p class="text-slate-100 text-sm sm:text-base leading-relaxed opacity-95">
+                        Selamat datang di modul interaktif! Pelajari konsep pemetaan, domain, komposisi, fungsi invers, hingga fungsi kuadrat secara visual lengkap dengan contoh dan latihan soal bertingkat.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#subtopic-2-1" class="px-4 py-2 bg-white text-brand-800 font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-brand-50 transition">
+                            Mulai Belajar <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                        <button onclick="openCheatSheet()" class="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-xs sm:text-sm rounded-xl hover:bg-white/20 transition">
+                            <i class="fa-solid fa-book-open mr-1"></i> Rangkuman Rumus
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUBTOPICS SECTIONS -->
+            <div id="subtopicsContainer" class="space-y-12">
+                <!-- Subtopics 2.1 to 2.13 will be injected dynamically -->
+            </div>
+
+            <!-- GLOBAL VISUALIZER LAB SECTION -->
+            <section id="tool-playground" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-md">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <span class="text-xs font-bold uppercase text-brand-600 tracking-wider">Lab Visualisasi Matematika</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Simulasi & Graph Explorer Interaktif</h2>
+                    <p class="text-xs text-slate-500 mt-1">Uji pemahamanmu secara langsung dengan mengubah parameter variabel di bawah ini.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- TOOL 1: QUADRATIC EXPLORER -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-brand-600"></i> Eksplorasi Fungsi Kuadrat $f(x) = ax^2 + bx + c$
+                            </h3>
+                            <div class="space-y-3 my-4 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-700">
+                                        <span>Nilai $a$: <strong id="valA" class="text-brand-600">1</strong></span>
+                                    </div>
+                                    <input type="range" id="sliderA" min="-5" max="5" step="0.5" value="1" class="w-full mt-1 accent-brand-600" oninput="updateQuadraticLab()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-700">
+                                        <span>Nilai $b$: <strong id="valB" class="text-brand-600">-2</strong></span>
+                                    </div>
+                                    <input type="range" id="sliderB" min="-10" max="10" step="1" value="-2" class="w-full mt-1 accent-brand-600" oninput="updateQuadraticLab()">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between font-medium text-slate-700">
+                                        <span>Nilai $c$: <strong id="valC" class="text-brand-600">-3</strong></span>
+                                    </div>
+                                    <input type="range" id="sliderC" min="-10" max="10" step="1" value="-3" class="w-full mt-1 accent-brand-600" oninput="updateQuadraticLab()">
+                                </div>
+                            </div>
+                            <!-- Analysis Cards -->
+                            <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+                                <div class="bg-brand-50 p-2.5 rounded-lg border border-brand-100">
+                                    <span class="text-slate-500 block">Titik Puncak $(h, k)$:</span>
+                                    <span id="labVertex" class="font-bold text-brand-700 text-sm">(1.0, -4.0)</span>
+                                </div>
+                                <div class="bg-accent-50 p-2.5 rounded-lg border border-amber-100">
+                                    <span class="text-slate-500 block">Diskriminan ($D$):</span>
+                                    <span id="labDisc" class="font-bold text-purple-700 text-sm">16</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative h-56 bg-white rounded-xl border border-slate-200 p-2">
+                            <canvas id="quadraticChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- TOOL 2: COMPOSITE MACHINE SIMULATOR -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-gears text-accent-600"></i> Simulator Mesin Komposisi $(f \circ g)(x)$
+                            </h3>
+                            <p class="text-xs text-slate-600 mb-4">
+                                Masukkan nilai $x$ untuk melihat bagaimana nilai diproses secara bertahap melalui fungsi $g(x) = 2x + 1$ lalu dilanjutkan ke $f(u) = u^2 - 3$.
+                            </p>
+                            <div class="space-y-4 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <label class="text-xs font-bold text-slate-700">Input nilai $x$:</label>
+                                    <input type="number" id="compInputX" value="3" class="w-20 px-3 py-1 text-sm border rounded-lg font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
+                                    <button onclick="runCompositeMachine()" class="px-4 py-1.5 bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold rounded-lg shadow transition">
+                                        Proses <i class="fa-solid fa-play ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                    <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                        <span class="text-slate-400 font-bold block mb-1">Tahap 1: Input $x$</span>
+                                        <span id="compStepX" class="text-lg font-extrabold text-slate-800">3</span>
+                                    </div>
+                                    <div class="bg-brand-50 p-3 rounded-xl border border-brand-200 shadow-sm">
+                                        <span class="text-brand-600 font-bold block mb-1">Tahap 2: $g(x)$</span>
+                                        <span id="compStepG" class="text-lg font-extrabold text-brand-700">7</span>
+                                    </div>
+                                    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 shadow-sm">
+                                        <span class="text-purple-600 font-bold block mb-1">Hasil: $f(g(x))$</span>
+                                        <span id="compStepF" class="text-lg font-extrabold text-purple-700">46</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+                            <p class="font-bold text-slate-700">Langkah Perhitungan:</p>
+                            <p id="compMathDetail" class="text-slate-600 font-mono">
+                                1. $g(3) = 2(3) + 1 = 7$<br>
+                                2. $f(7) = 7^2 - 3 = 46$
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CHEAT SHEET MODAL -->
+    <div id="cheatSheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <h3 class="font-extrabold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-amber-400"></i> Rangkuman Rumus Bab 2: Fungsi
+                </h3>
+                <button onclick="closeCheatSheet()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm custom-scrollbar">
+                <div class="border-b pb-3">
+                    <h4 class="font-bold text-brand-700 mb-1">1. Syarat Domain Aljabar</h4>
+                    <p>Fungsi Rasional $\frac{f(x)}{g(x)} \implies g(x) \neq 0$</p>
+                    <p>Fungsi Irrasional $\sqrt{f(x)} \implies f(x) \geq 0$</p>
+                </div>
+                <div class="border-b pb-3">
+                    <h4 class="font-bold text-brand-700 mb-1">2. Fungsi Komposisi</h4>
+                    <p>$(f \circ g)(x) = f(g(x))$ dan $(g \circ f)(x) = g(f(x))$</p>
+                </div>
+                <div class="border-b pb-3">
+                    <h4 class="font-bold text-brand-700 mb-1">3. Invers Fungsi Cepat</h4>
+                    <p>Jika $f(x) = \frac{ax + b}{cx + d}$, maka $f^{-1}(x) = \frac{-dx + b}{cx - a}$</p>
+                </div>
+                <div class="pb-2">
+                    <h4 class="font-bold text-brand-700 mb-1">4. Rumus Fungsi Kuadrat</h4>
+                    <p>Bentuk Umum: $y = ax^2 + bx + c$</p>
+                    <p>Sumbu Simetri: $x_p = -\frac{b}{2a}$</p>
+                    <p>Nilai Ekstrem: $y_p = -\frac{b^2 - 4ac}{4a}$</p>
+                    <p>Bentuk Puncak: $y = a(x - h)^2 + k$ dengan puncak $(h,k)$</p>
+                </div>
+            </div>
+            <div class="bg-slate-100 p-4 text-right">
+                <button onclick="closeCheatSheet()" class="px-5 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">
+                    Tutup Rangkuman
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm flex items-center gap-3">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMessage">Pesan Toast</span>
+    </div>
+
+    <script>
+        // DATA STRUCTURE FOR 13 SUBTOPICS
+        const subtopicsData = [
+            {
+                id: "2-1",
+                num: "2.1",
+                title: "Pemetaan: Domain dan Ko-domain",
+                icon: "fa-diagram-project",
+                theory: `
+                    <p class="mb-2"><strong>Pemetaan (Relasi)</strong> adalah hubungan antara dua himpunan. Misalkan terdapat himpunan $A$ dan himpunan $B$. Dalam pemetaan, terdapat 3 istilah mendasar:</p>
+                    <ul class="list-disc pl-5 space-y-1 mb-3">
+                        <li><strong>Domain ($D_f$)</strong>: Daerah asal, yaitu seluruh anggota himpunan $A$.</li>
+                        <li><strong>Kodomain ($K_f$)</strong>: Daerah kawan, yaitu seluruh anggota himpunan $B$.</li>
+                        <li><strong>Range ($R_f$)</strong>: Daerah hasil, yaitu anggota himpunan $B$ yang mendapat pasangan dari himpunan $A$. ($R_f \subseteq K_f$).</li>
+                    </ul>
+                    <p>Format pasangan terurut dipetakan sebagai $(x, y)$ di mana $x \in A$ dan $y \in B$.</p>
+                `,
+                examples: [
+                    {
+                        q: "Diketahui himpunan $A = \\{1, 2, 3\\}$ dan $B = \\{a, b, c, d\\}$. Relasi dipetakan sebagai $R = \\{(1, a), (2, b), (3, b)\\}$. Tentukan Domain, Kodomain, dan Range!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>• Domain ($D$) = Anggota himpunan A = $\\{1, 2, 3\\}$<br>• Kodomain ($K$) = Anggota himpunan B = $\\{a, b, c, d\\}$<br>• Range ($R$) = Anggota B yang ditunjuk = $\\{a, b\\}$"
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Jika $A = \\{2, 4, 6\\}$ dan $B = \\{1, 3, 5, 7\\}$ dengan relasi $f = \\{(2, 1), (4, 3), (6, 5)\\}$, manakah yang merupakan daerah hasil (Range)?",
+                        opts: ["{2, 4, 6}", "{1, 3, 5}", "{1, 3, 5, 7}", "{2, 3, 5}"],
+                        ans: 1,
+                        expl: "Range adalah himpunan elemen kedua dari pasangan terurut, yaitu {1, 3, 5}."
+                    },
+                    medium: {
+                        q: "Diketahui $A = \\{x \\mid 1 \\leq x \\leq 4, x \\in \\mathbb{Z}\\}$ dan $B = \\{y \\mid y \\text{ bilangan prima} < 10\\}$. Banyaknya anggota Domain ($n(A)$) dan Kodomain ($n(B)$) berturut-turut adalah...",
+                        opts: ["4 dan 4", "4 dan 5", "3 dan 4", "4 dan 3"],
+                        ans: 0,
+                        expl: "$A = \\{1, 2, 3, 4\\} \\implies n(A) = 4$. Bilangan prima $< 10$ adalah $B = \\{2, 3, 5, 7\\} \\implies n(B) = 4$."
+                    },
+                    hard: {
+                        q: "Suatu relasi $R$ dari $A = \\{1, 2, 3, 4\\}$ ke $B = \\{1, 4, 9, 16, 25\\}$ didefinisikan oleh $R = \\{(x, y) \\mid y = x^2\\}$. Selisih antara jumlah seluruh elemen Kodomain dan jumlah seluruh elemen Range adalah...",
+                        opts: ["25", "30", "20", "15"],
+                        ans: 0,
+                        expl: "Kodomain $B = \\{1, 4, 9, 16, 25\\}$, jumlah $= 1 + 4 + 9 + 16 + 25 = 55$. Range $R_f = \\{1^2, 2^2, 3^2, 4^2\\} = \\{1, 4, 9, 16\\}$, jumlah $= 30$. Selisih $= 55 - 30 = 25$."
+                    }
+                }
+            },
+            {
+                id: "2-2",
+                num: "2.2",
+                title: "Jenis-jenis Pemetaan",
+                icon: "fa-network-wired",
+                theory: `
+                    <p class="mb-2">Pemetaan dapat dikelompokkan menjadi 3 jenis utama berdasarkan hubungan elemen domain dan kodomainnya:</p>
+                    <ol class="list-decimal pl-5 space-y-2 mb-3">
+                        <li><strong>Injektif (Satu-Satu / One-to-One):</strong> Setiap elemen berlainan di domain memiliki peta berlainan di kodomain. Secara matematis: Jika $f(a) = f(b)$, maka $a = b$.</li>
+                        <li><strong>Surjektif (Pada / Onto):</strong> Setiap elemen di kodomain merupakan peta dari setidaknya satu elemen di domain. Berlaku $\\text{Range} = \\text{Kodomain}$ ($R_f = K_f$).</li>
+                        <li><strong>Bijektif (Korespondensi Satu-Satu):</strong> Pemetaan yang bersifat <strong>Injektif sekaligus Surjektif</strong>. Syarat mutlak: $n(A) = n(B)$.</li>
+                    </ol>
+                `,
+                examples: [
+                    {
+                        q: "Tentukan apakah pemetaan $f: \\mathbb{R} \\to \\mathbb{R}$ dengan $f(x) = 2x + 3$ bersifat Bijektif!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>1. <i>Injektif:</i> Ambil $f(x_1) = f(x_2) \\implies 2x_1 + 3 = 2x_2 + 3 \\implies 2x_1 = 2x_2 \\implies x_1 = x_2$ (Terbukti Injektif).<br>2. <i>Surjektif:</i> Untuk setiap $y \\in \\mathbb{R}$, terdapat $x = \\frac{y-3}{2} \\in \\mathbb{R}$ sehingga $f(x) = y$ (Terbukti Surjektif).<br>Karena keduanya terpenuhi, $f(x)$ bersifat <strong>Bijektif</strong>."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Jika daerah hasil (Range) sama persis dengan daerah kawan (Kodomain), maka fungsi tersebut dinamakan fungsi...",
+                        opts: ["Injektif", "Surjektif", "Identitas", "Konstan"],
+                        ans: 1,
+                        expl: "Syarat utama fungsi Surjektif (Onto) adalah $R_f = K_f$."
+                    },
+                    medium: {
+                        q: "Di antara fungsi berikut yang didefinisikan dari $\\mathbb{R} \\to \\mathbb{R}$, manakah yang bersifat **tidak Injektif**?",
+                        opts: ["f(x) = 3x - 1", "f(x) = x^3", "f(x) = x^2 + 2", "f(x) = 5x"],
+                        ans: 2,
+                        expl: "Fungsi kuadrat $f(x) = x^2 + 2$ tidak injektif karena $f(-2) = f(2) = 6$ (dua nilai input berbeda menghasilkan output sama)."
+                    },
+                    hard: {
+                        q: "Berapa banyak pemetaan bijektif yang dapat dibentuk dari himpunan $A = \\{a, b, c, d\\}$ ke himpunan $B = \\{1, 2, 3, 4\\}$?",
+                        opts: ["16", "24", "64", "256"],
+                        ans: 1,
+                        expl: "Banyaknya pemetaan bijektif dari himpunan beranggota $n$ adalah $n! = 4! = 4 \\times 3 \\times 2 \\times 1 = 24$."
+                    }
+                }
+            },
+            {
+                id: "2-3",
+                num: "2.3",
+                title: "Fungsi sebagai Pemetaan Khusus",
+                icon: "fa-arrows-split-up-and-left",
+                theory: `
+                    <p class="mb-2"><strong>Fungsi</strong> adalah bentuk khusus dari relasi yang memenuhi dua aturan tegas:</p>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-2 text-xs text-amber-900 rounded-r-lg">
+                        <strong>Dua Aturan Mutlak Fungsi:</strong><br>
+                        1. <strong>Semua</strong> elemen di Domain harus memiliki pasangan.<br>
+                        2. Setiap elemen di Domain dipasangkan ke <strong>tepat satu</strong> elemen di Kodomain (tidak boleh mendua/bercabang).
+                    </div>
+                    <p>Secara singkat: <i>"Semua anggota domain harus habis dan setia!"</i></p>
+                `,
+                examples: [
+                    {
+                        q: "Manakah di antara relasi pasangan terurut berikut yang merupakan fungsi?<br>P = {(1,a), (2,b), (3,a)}<br>Q = {(1,a), (1,b), (2,c)}",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>• $P$ adalah <strong>Fungsi</strong> karena elemen domain {1, 2, 3} masing-masing memiliki tepat satu pasangan.<br>• $Q$ <strong>Bukan Fungsi</strong> karena elemen '1' bercabang ke 'a' dan 'b'."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Ciri khas dari relasi yang dinamakan fungsi adalah...",
+                        opts: [
+                            "Anggota kodomain boleh tidak berpasangan",
+                            "Setiap anggota domain harus memiliki tepat satu pasangan",
+                            "Anggota domain boleh bercabang dua",
+                            "Range harus sama dengan kodomain"
+                        ],
+                        ans: 1,
+                        expl: "Definisi mutlak fungsi: setiap elemen domain dipasangkan tepat satu ke kodomain."
+                    },
+                    medium: {
+                        q: "Diketahui $R_1 = \\{(1,2), (2,3), (3,4)\\}$ dan $R_2 = \\{(1,2), (1,3), (2,4)\\}$. Pernyataan yang benar adalah...",
+                        opts: [
+                            "R1 dan R2 keduanya fungsi",
+                            "R1 fungsi, R2 bukan fungsi",
+                            "R1 bukan fungsi, R2 fungsi",
+                            "Keduanya bukan fungsi"
+                        ],
+                        ans: 1,
+                        expl: "R1 adalah fungsi. R2 bukan fungsi karena angka 1 berpasangan dengan 2 dan 3."
+                    },
+                    hard: {
+                        q: "Diketahui $A = \\{1, 2\\}$ dan $B = \\{a, b, c\\}$. Banyaknya relasi dari $A$ ke $B$ yang **BUKAN** merupakan fungsi adalah...",
+                        opts: ["55", "58", "64", "9"],
+                        ans: 0,
+                        expl: "Banyaknya total relasi $= 2^{n(A) \\times n(B)} = 2^{2 \\times 3} = 2^6 = 64$. Banyaknya fungsi $= n(B)^{n(A)} = 3^2 = 9$. Maka relasi yang BUKAN fungsi $= 64 - 9 = 55$."
+                    }
+                }
+            },
+            {
+                id: "2-4",
+                num: "2.4",
+                title: "Notasi dan Evaluasi Fungsi",
+                icon: "fa-calculator",
+                theory: `
+                    <p class="mb-2">Fungsi dinotasikan sebagai $f: x \\to y$ atau dituliskan dalam bentuk persamaan $y = f(x)$, di mana $x$ adalah variabel bebas dan $y$ adalah variabel terikat.</p>
+                    <p><strong>Evaluasi Fungsi:</strong> Proses menghitung nilai output $f(a)$ dengan cara menggantikan (substitusi) setiap variabel $x$ pada rumus fungsi dengan nilai numerik atau ekspresi $a$.</p>
+                `,
+                examples: [
+                    {
+                        q: "Jika $f(x) = 2x^2 - 3x + 5$, hitunglah nilai $f(-2)$ dan $f(x+1)$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>1. $f(-2) = 2(-2)^2 - 3(-2) + 5 = 2(4) + 6 + 5 = 8 + 11 = 19$<br>2. $f(x+1) = 2(x+1)^2 - 3(x+1) + 5 = 2(x^2 + 2x + 1) - 3x - 3 + 5 = 2x^2 + x + 4$"
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Diketahui $f(x) = 4x - 7$. Nilai dari $f(5)$ adalah...",
+                        opts: ["13", "15", "20", "27"],
+                        ans: 0,
+                        expl: "$f(5) = 4(5) - 7 = 20 - 7 = 13$."
+                    },
+                    medium: {
+                        q: "Jika $f(2x - 1) = 6x + 4$, maka nilai dari $f(5)$ adalah...",
+                        opts: ["22", "34", "19", "16"],
+                        ans: 0,
+                        expl: "Cari $x$ saat $2x - 1 = 5 \\implies 2x = 6 \\implies x = 3$. Substitusi $x=3$ ke $6x+4 \\implies 6(3)+4 = 22$."
+                    },
+                    hard: {
+                        q: "Diketahui fungsi $f(x) = ax + b$. Jika $f(2) = 7$ dan $f(-1) = -2$, maka rumus fungsi $f(x+2)$ adalah...",
+                        opts: ["3x + 7", "3x + 11", "2x + 5", "3x + 1"],
+                        ans: 1,
+                        expl: "$2a+b=7$ dan $-a+b=-2$. Kurangkan: $3a=9 \\implies a=3, b=1$. Maka $f(x)=3x+1$. Sehingga $f(x+2) = 3(x+2)+1 = 3x+7$ ... Ssst $3(x+2)+1 = 3x+6+1 = 3x+7$."
+                    }
+                }
+            },
+            {
+                id: "2-5",
+                num: "2.5",
+                title: "Domain dan Range Fungsi",
+                icon: "fa-ruler-combined",
+                theory: `
+                    <p class="mb-2">Secara alami pada himpunan bilangan real $\\mathbb{R}$, domain $D_f$ dibatasi oleh dua kondisi utama agar nilai fungsi terdefinisi (real):</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3 text-xs">
+                        <div class="bg-slate-100 p-3 rounded-xl border">
+                            <strong class="text-brand-700">1. Bentuk Pecahan $\\frac{g(x)}{h(x)}$:</strong><br>
+                            Penyebut tidak boleh nol: $h(x) \\neq 0$.
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-xl border">
+                            <strong class="text-brand-700">2. Bentuk Akar Genap $\\sqrt{g(x)}$:</strong><br>
+                            Fungsi di dalam akar harus tak-negatif: $g(x) \\geq 0$.
+                        </div>
+                    </div>
+                `,
+                examples: [
+                    {
+                        q: "Tentukan domain alami dari fungsi $f(x) = \\frac{\\sqrt{x + 4}}{x - 2}$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>1. Syarat akar: $x + 4 \\geq 0 \\implies x \\geq -4$<br>2. Syarat pecahan: $x - 2 \\neq 0 \\implies x \\neq 2$<br>Maka $D_f = \\{x \\in \\mathbb{R} \\mid x \\geq -4, x \\neq 2\\}$."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Domain alami dari fungsi $f(x) = \\frac{5}{2x - 8}$ adalah...",
+                        opts: ["{x | x ≠ 4}", "{x | x ≠ -4}", "{x | x > 4}", "{x | x ≠ 0}"],
+                        ans: 0,
+                        expl: "Penyebut tidak boleh nol: $2x - 8 \\neq 0 \\implies 2x \\neq 8 \\implies x \\neq 4$."
+                    },
+                    medium: {
+                        q: "Domain dari fungsi irrasional $f(x) = \\sqrt{x^2 - 9}$ adalah...",
+                        opts: ["-3 ≤ x ≤ 3", "x ≤ -3 atau x ≥ 3", "x ≥ 3", "x ≥ 9"],
+                        ans: 1,
+                        expl: "$x^2 - 9 \\geq 0 \\implies (x-3)(x+3) \\geq 0$. HP: $x \\leq -3$ atau $x \\geq 3$."
+                    },
+                    hard: {
+                        q: "Daerah hasil (Range) dari fungsi $f(x) = x^2 - 4x + 7$ dengan domain $x \\in \\mathbb{R}$ adalah...",
+                        opts: ["{y | y ≥ 3, y ∈ ℝ}", "{y | y ≥ 7, y ∈ ℝ}", "{y | y ≤ 3, y ∈ ℝ}", "{y | y ∈ ℝ}"],
+                        ans: 0,
+                        expl: "Fungsi kuadrat terbuka ke atas ($a=1>0$). Nilai minimum $y_p = -\\frac{D}{4a} = -\\frac{(-4)^2 - 4(1)(7)}{4(1)} = -\\frac{16-28}{4} = 3$. Maka $R_f = \\{y \\mid y \\geq 3\\}$."
+                    }
+                }
+            },
+            {
+                id: "2-6",
+                num: "2.6",
+                title: "Grafik Fungsi",
+                icon: "fa-chart-area",
+                theory: `
+                    <p class="mb-2"><strong>Grafik Fungsi</strong> adalah himpunan titik-titik $(x, f(x))$ pada bidang koordinat Kartesius.</p>
+                    <p>Langkah-langkah umum menggambar grafik fungsi:</p>
+                    <ol class="list-decimal pl-5 space-y-1 text-xs mb-3">
+                        <li>Tentukan titik potong dengan sumbu-X (saat $y = 0$).</li>
+                        <li>Tentukan titik potong dengan sumbu-Y (saat $x = 0$).</li>
+                        <li>Tentukan titik-titik stasioner/puncak jika ada.</li>
+                        <li>Hubungkan titik-titik tersebut dengan kurva mulus.</li>
+                    </ol>
+                `,
+                examples: [
+                    {
+                        q: "Gambarlah sketsa grafik $f(x) = 2x - 4$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>• Potong sumbu-X ($y=0$): $2x - 4 = 0 \\implies x = 2 \\implies (2,0)$<br>• Potong sumbu-Y ($x=0$): $y = 2(0) - 4 = -4 \\implies (0,-4)$<br>Hubungkan titik $(2,0)$ dan $(0,-4)$ dengan garis lurus."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Titik potong grafik $f(x) = 3x + 12$ dengan sumbu-X adalah...",
+                        opts: ["(-4, 0)", "(4, 0)", "(0, 12)", "(0, -4)"],
+                        ans: 0,
+                        expl: "Sumbu-X berarti $y = 0 \\implies 3x + 12 = 0 \\implies x = -4$. Titiknya $(-4, 0)$."
+                    },
+                    medium: {
+                        q: "Grafik fungsi $f(x) = x^2 - 4$ memotong sumbu-X di titik...",
+                        opts: ["(2,0) dan (-2,0)", "(4,0) dan (-4,0)", "(0,-4)", "(0,4)"],
+                        ans: 0,
+                        expl: "$y = 0 \\implies x^2 - 4 = 0 \\implies (x-2)(x+2) = 0 \\implies x = 2$ atau $x = -2$."
+                    },
+                    hard: {
+                        q: "Grafik $f(x) = a x^2 + b x + c$ melalui titik $(0,3)$, $(1,6)$, dan $(-1,2)$. Nilai dari $a + b + c$ adalah...",
+                        opts: ["6", "3", "5", "8"],
+                        ans: 0,
+                        expl: "Melalui $(0,3) \\implies c = 3$. Melalui $(1,6) \\implies a(1)^2 + b(1) + 3 = 6 \\implies a + b = 3$. Maka $a + b + c = (a+b) + c = 3 + 3 = 6$."
+                    }
+                }
+            },
+            {
+                id: "2-7",
+                num: "2.7",
+                title: "Uji Garis Horizontal untuk Fungsi",
+                icon: "fa-grip-lines",
+                theory: `
+                    <p class="mb-2"><strong>Uji Garis Horizontal (Horizontal Line Test)</strong> digunakan secara visual pada grafik untuk menentukan apakah suatu fungsi bersifat <strong>Injektif (Satu-Satu)</strong>.</p>
+                    <div class="bg-brand-50 border border-brand-200 p-3 rounded-xl text-xs text-brand-900 mb-3">
+                        <strong>Aturan Uji Garis Horizontal:</strong><br>
+                        Jika setiap garis horizontal bayangan $y = k$ memotong grafik fungsi di <strong>paling banyak satu titik</strong>, maka fungsi tersebut adalah fungsi Injektif (Satu-Satu).
+                    </div>
+                `,
+                examples: [
+                    {
+                        q: "Apakah fungsi $f(x) = x^2$ pada domain $\\mathbb{R}$ lolos Uji Garis Horizontal?",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br><strong>Tidak Lolos.</strong> Garis horizontal $y = 4$ memotong grafik parabola $y = x^2$ di dua titik berbeda, yaitu $(-2, 4)$ dan $(2, 4)$. Maka $f(x) = x^2$ tidak injektif."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Uji garis horizontal pada grafik fungsi bertujuan untuk menguji sifat...",
+                        opts: ["Injektif (Satu-satu)", "Surjektif", "Periodik", "Kontinu"],
+                        ans: 0,
+                        expl: "Uji Garis Horizontal dipakai khusus untuk memverifikasi apakah fungsi injektif."
+                    },
+                    medium: {
+                        q: "Manakah grafik fungsi berikut yang **LOLOS** uji garis horizontal untuk seluruh domain real?",
+                        opts: ["f(x) = x^2", "f(x) = |x|", "f(x) = x^3", "f(x) = cos(x)"],
+                        ans: 2,
+                        expl: "Fungsi kubik $f(x) = x^3$ selalu naik monotik dan setiap garis horizontal hanya memotong tepat di 1 titik."
+                    },
+                    hard: {
+                        q: "Agar fungsi $f(x) = (x-2)^2 + 3$ lolos uji garis horizontal, maka pembatasan domain yang paling tepat adalah...",
+                        opts: ["x ≥ 2", "x ∈ ℝ", "x ≥ 3", "x ≤ 0"],
+                        ans: 0,
+                        expl: "Puncak parabola ada di $x = 2$. Agar injektif (lolos uji), ambil separuh domain yaitu $x \\geq 2$ atau $x \\leq 2$."
+                    }
+                }
+            },
+            {
+                id: "2-8",
+                num: "2.8",
+                title: "Piecewise Functions dan Grafik",
+                icon: "fa-sliders",
+                theory: `
+                    <p class="mb-2"><strong>Piecewise Function (Fungsi Potong-sepotong)</strong> adalah fungsi yang didefinisikan oleh beberapa rumus terpisah pada sub-interval domain yang berbeda.</p>
+                    <p>Format umum:</p>
+                    $$f(x) = \\begin{cases} g(x), & \\text{jika } x < c \\\\ h(x), & \\text{jika } x \\geq c \\end{cases}$$
+                    <p class="text-xs text-slate-600 mt-1">Saat menggambar grafik, perhatikan titik batas: lingkaran penuh ($\\bullet$) untuk tanda $\\leq, \\geq$ dan lingkaran kosong ($\\circ$) untuk tanda $<, >$.</p>
+                `,
+                examples: [
+                    {
+                        q: "Diketahui $f(x) = \\begin{cases} 2x + 1, & x < 1 \\\\ x^2 - 1, & x \\geq 1 \\end{cases}$. Hitung $f(-2)$ dan $f(3)$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>• Untuk $x = -2 < 1$, gunakan $f(x) = 2x + 1 \\implies f(-2) = 2(-2) + 1 = -3$<br>• Untuk $x = 3 \\geq 1$, gunakan $f(x) = x^2 - 1 \\implies f(3) = 3^2 - 1 = 8$"
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Diketahui $f(x) = \\begin{cases} x + 3, & x < 2 \\\\ 3x - 1, & x \\geq 2 \\end{cases}$. Nilai $f(2)$ adalah...",
+                        opts: ["5", "6", "4", "7"],
+                        ans: 0,
+                        expl: "Karena $x = 2$, gunakan rumus kedua: $f(2) = 3(2) - 1 = 5$."
+                    },
+                    medium: {
+                        q: "Nilai $x$ yang memenuhi $f(x) = 7$ pada fungsi $f(x) = \\begin{cases} 2x + 1, & x < 3 \\\\ x^2 - 2, & x \\geq 3 \\end{cases}$ adalah...",
+                        opts: ["3", "3 dan 3.5", "-3", "3.5"],
+                        ans: 0,
+                        expl: "Uji rumus 1: $2x+1=7 \\implies 2x=6 \\implies x=3$ (tidak memenuhi $x<3$). Uji rumus 2: $x^2-2=7 \\implies x^2=9 \\implies x=3$ (memenuhi $x \\geq 3$). Jadi $x=3$."
+                    },
+                    hard: {
+                        q: "Agar fungsi piecewise $f(x) = \\begin{cases} ax + 2, & x < 2 \\\\ x^2 - a, & x \\geq 2 \\end{cases}$ bersifat kontinu (menyambung) di $x = 2$, maka nilai $a$ haruslah...",
+                        opts: ["2/3", "1", "4/3", "2"],
+                        ans: 0,
+                        expl: "Samakan nilai batas saat $x=2$: $a(2) + 2 = 2^2 - a \\implies 2a + 2 = 4 - a \\implies 3a = 2 \\implies a = 2/3$."
+                    }
+                }
+            },
+            {
+                id: "2-9",
+                num: "2.9",
+                title: "Fungsi Komposisi",
+                icon: "fa-cubes",
+                theory: `
+                    <p class="mb-2"><strong>Fungsi Komposisi</strong> adalah penggabungan dua fungsi atau lebih secara berurutan. Notasi $(f \\circ g)(x)$ dibaca "f komposisi g dari x" yang berarti masukan $x$ diproses terlebih dahulu oleh $g(x)$, kemudian hasilnya diproses oleh $f(x)$.</p>
+                    $$(f \\circ g)(x) = f(g(x))$$
+                    <p class="text-xs text-slate-600">Sifat: Tidak komutatif ($(f \\circ g)(x) \\neq (g \\circ f)(x)$ secara umum).</p>
+                `,
+                examples: [
+                    {
+                        q: "Diketahui $f(x) = 3x + 2$ dan $g(x) = x^2 - 1$. Tentukan rumus $(f \\circ g)(x)$ dan $(g \\circ f)(x)$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>1. $(f \\circ g)(x) = f(g(x)) = f(x^2 - 1) = 3(x^2 - 1) + 2 = 3x^2 - 1$<br>2. $(g \\circ f)(x) = g(f(x)) = g(3x + 2) = (3x + 2)^2 - 1 = 9x^2 + 12x + 3$"
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Jika $f(x) = 2x$ dan $g(x) = x + 5$, maka $(f \\circ g)(x)$ adalah...",
+                        opts: ["2x + 10", "2x + 5", "x + 10", "2x^2 + 5"],
+                        ans: 0,
+                        expl: "$(f \\circ g)(x) = f(g(x)) = f(x+5) = 2(x+5) = 2x + 10$."
+                    },
+                    medium: {
+                        q: "Diketahui $(f \\circ g)(x) = 4x^2 + 6x - 5$ dan $g(x) = 2x + 1$. Rumus fungsi $f(x)$ adalah...",
+                        opts: ["x^2 + x - 6", "x^2 + x - 7", "x^2 - x - 5", "x^2 + 2x - 5"],
+                        ans: 0,
+                        expl: "Misalkan $u = 2x + 1 \\implies x = \\frac{u-1}{2}$. Maka $f(u) = 4(\\frac{u-1}{2})^2 + 6(\\frac{u-1}{2}) - 5 = u^2 - 2u + 1 + 3u - 3 - 5 = u^2 + u - 7$."
+                    },
+                    hard: {
+                        q: "Jika $f(x) = \\frac{x}{x-1}$, maka komposisi 3 fungsi $(f \\circ f \\circ f)(x)$ adalah...",
+                        opts: ["\\frac{x}{x-1}", "x", "\\frac{1}{x}", "x - 1"],
+                        ans: 0,
+                        expl: "$(f \\circ f)(x) = f(\\frac{x}{x-1}) = \\frac{\\frac{x}{x-1}}{\\frac{x}{x-1}-1} = \\frac{\\frac{x}{x-1}}{\\frac{1}{x-1}} = x$. Maka $(f \\circ f \\circ f)(x) = f(x) = \\frac{x}{x-1}$."
+                    }
+                }
+            },
+            {
+                id: "2-10",
+                num: "2.10",
+                title: "Increasing and Decreasing Functions",
+                icon: "fa-arrow-trend-up",
+                theory: `
+                    <p class="mb-2">Analisis sifat monotonik fungsi pada interval $I$:</p>
+                    <ul class="list-disc pl-5 space-y-2 mb-3">
+                        <li><strong>Fungsi Naik (Increasing):</strong> Untuk setiap $x_1 < x_2$, berlaku $f(x_1) < f(x_2)$. Grafik bergerak naik ke kanan.</li>
+                        <li><strong>Fungsi Turun (Decreasing):</strong> Untuk setiap $x_1 < x_2$, berlaku $f(x_1) > f(x_2)$. Grafik bergerak turun ke kanan.</li>
+                    </ul>
+                `,
+                examples: [
+                    {
+                        q: "Tentukan interval di mana $f(x) = x^2 - 6x + 5$ merupakan fungsi naik!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>Sumbu simetri titik puncak ada di $x = -\\frac{b}{2a} = -\\frac{-6}{2(1)} = 3$. Karena parabola terbuka ke atas ($a > 0$), kurva akan **turun** pada $(-\\infty, 3)$ dan **naik** pada interval $(3, \\infty)$ atau $x > 3$."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Fungsi linear $f(x) = -3x + 8$ bersifat...",
+                        opts: ["Selalu turun pada seluruh ℝ", "Selalu naik pada seluruh ℝ", "Naik saat x > 0", "Turun saat x < 0"],
+                        ans: 0,
+                        expl: "Karena gradien $m = -3 < 0$, garis ini selalu turun untuk seluruh bilangan real."
+                    },
+                    medium: {
+                        q: "Interval di mana fungsi kuadrat $f(x) = -x^2 + 4x - 3$ naik adalah...",
+                        opts: ["x < 2", "x > 2", "x < -2", "x > -2"],
+                        ans: 0,
+                        expl: "Parabola terbuka ke bawah ($a = -1$). Puncak $x_p = -\\frac{4}{2(-1)} = 2$. Grafik naik pada bagian kiri puncak yaitu $x < 2$."
+                    },
+                    hard: {
+                        q: "Manakah di antara fungsi berikut yang **selalu naik (monoton naik)** untuk seluruh $x \\in \\mathbb{R}$?",
+                        opts: ["f(x) = x^3 + 2x", "f(x) = x^2 + 4", "f(x) = 10 - x^3", "f(x) = sin(x)"],
+                        ans: 0,
+                        expl: "Turunannya $f'(x) = 3x^2 + 2 > 0$ untuk seluruh $x$, sehingga selalu monoton naik."
+                    }
+                }
+            },
+            {
+                id: "2-11",
+                num: "2.11",
+                title: "Fungsi Invers",
+                icon: "fa-rotate-left",
+                theory: `
+                    <p class="mb-2"><strong>Fungsi Invers ($f^{-1}$)</strong> adalah fungsi kebalikan yang membalikkan pemetaan asal. Jika $f(x) = y$, maka $f^{-1}(y) = x$. Secara visual, grafik $f^{-1}(x)$ merupakan hasil cerminan grafik $f(x)$ terhadap garis $y = x$.</p>
+                    <div class="bg-slate-100 p-3 rounded-xl text-xs font-mono mb-3">
+                        Rumus Cepat Invers Rasional:<br>
+                        Jika $f(x) = \\frac{ax + b}{cx + d}$, maka $f^{-1}(x) = \\frac{-dx + b}{cx - a}$
+                    </div>
+                `,
+                examples: [
+                    {
+                        q: "Tentukan invers dari fungsi $f(x) = \\frac{2x + 5}{3x - 4}$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>Gunakan rumus cepat ($a=2, b=5, c=3, d=-4$):<br>$$f^{-1}(x) = \\frac{-(-4)x + 5}{3x - 2} = \\frac{4x + 5}{3x - 2}$$"
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Invers dari fungsi linear $f(x) = 3x - 6$ adalah...",
+                        opts: ["f⁻¹(x) = (x + 6) / 3", "f⁻¹(x) = (x - 6) / 3", "f⁻¹(x) = 3x + 6", "f⁻¹(x) = -3x + 6"],
+                        ans: 0,
+                        expl: "$y = 3x - 6 \\implies y + 6 = 3x \\implies x = \\frac{y + 6}{3}$. Maka $f^{-1}(x) = \\frac{x+6}{3}$."
+                    },
+                    medium: {
+                        q: "Jika $f(x) = \\frac{x + 2}{2x - 3}$, maka nilai dari $f^{-1}(1)$ adalah...",
+                        opts: ["5", "3", "-5", "1"],
+                        ans: 0,
+                        expl: "Set $f(x) = 1 \\implies \\frac{x+2}{2x-3} = 1 \\implies x+2 = 2x-3 \\implies x = 5$."
+                    },
+                    hard: {
+                        q: "Diketahui $f(x) = x^2 - 4x + 7$ untuk $x \\geq 2$. Rumus untuk $f^{-1}(x)$ adalah...",
+                        opts: ["2 + \\sqrt{x - 3}", "2 - \\sqrt{x - 3}", "\\sqrt{x - 7} + 2", "x^2 + 4x - 7"],
+                        ans: 0,
+                        expl: "$y = (x-2)^2 + 3 \\implies (x-2)^2 = y-3 \\implies x-2 = \\sqrt{y-3}$ (ambil positif karena $x \\geq 2$). Maka $f^{-1}(x) = 2 + \\sqrt{x-3}$."
+                    }
+                }
+            },
+            {
+                id: "2-12",
+                num: "2.12",
+                title: "Horizontal Line Test untuk Fungsi Invers",
+                icon: "fa-arrows-left-right-to-line",
+                theory: `
+                    <p class="mb-2">Apakah setiap fungsi pasti memiliki fungsi invers? <strong>TIDAK!</strong></p>
+                    <p>Suatu fungsi $f(x)$ memiliki fungsi invers $f^{-1}(x)$ <strong>jika dan hanya jika</strong> $f(x)$ bersifat <strong>Bijektif (Injektif)</strong>. Untuk mengujinya pada grafik, gunakan Uji Garis Horizontal pada grafik $f(x)$.</p>
+                `,
+                examples: [
+                    {
+                        q: "Mengapa $f(x) = x^2$ pada domain seluruh bilangan real tidak memiliki fungsi invers?",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>Karena $f(x) = x^2$ gagal dalam Uji Garis Horizontal (garis $y = 4$ memotong di 2 titik). Akibatnya jika dibalik, $x = \\pm \\sqrt{y}$ bercabang dua (bukan fungsi)."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Syarat mutlak agar suatu fungsi $f(x)$ memiliki invers berupa fungsi adalah $f(x)$ harus...",
+                        opts: ["Bijektif (Injektif)", "Fungsi Kuadrat", "Fungsi Konstan", "Fungsi Genap"],
+                        ans: 0,
+                        expl: "Hanya fungsi yang satu-satu (Injektif/Bijektif) yang memiliki invers berupa fungsi."
+                    },
+                    medium: {
+                        q: "Manakah dari grafik fungsi berikut yang **MEMILIKI** fungsi invers pada domain real-nya?",
+                        opts: ["f(x) = 5x - 2", "f(x) = x^2 + 1", "f(x) = |x - 3|", "f(x) = sin(x)"],
+                        ans: 0,
+                        expl: "Fungsi linear $f(x) = 5x - 2$ bersifat bijektif sehingga memiliki fungsi invers."
+                    },
+                    hard: {
+                        q: "Agar $f(x) = x^2 - 6x + 8$ lolos Uji Garis Horizontal sehingga memunculkan fungsi invers, domain $x$ harus dibatasi menjadi...",
+                        opts: ["x ≥ 3", "x ≥ 0", "x ≤ 6", "x ∈ ℝ"],
+                        ans: 0,
+                        expl: "Puncak parabola ada di $x = -b/(2a) = 3$. Pembatasan $x \\geq 3$ membuat fungsi monoton naik dan lolos uji garis horizontal."
+                    }
+                }
+            },
+            {
+                id: "2-13",
+                num: "2.13",
+                title: "Elemen dan Sifat-sifat Fungsi Kuadrat",
+                icon: "fa-shapes",
+                theory: `
+                    <p class="mb-2">Bentuk Umum Fungsi Kuadrat: $f(x) = ax^2 + bx + c$ dengan $a \\neq 0$.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 text-xs">
+                        <div class="bg-slate-100 p-3 rounded-xl border">
+                            <strong>1. Titik Puncak / Ekstrem $(h, k)$:</strong><br>
+                            $h = -\\frac{b}{2a}$ (Sumbu Simetri)<br>
+                            $k = -\\frac{D}{4a} = f(h)$ (Nilai Ekstrem)
+                        </div>
+                        <div class="bg-slate-100 p-3 rounded-xl border">
+                            <strong>2. Diskriminan ($D = b^2 - 4ac$):</strong><br>
+                            • $D > 0$: Memotong sumbu-X di 2 titik<br>
+                            • $D = 0$: Menyinggung sumbu-X di 1 titik<br>
+                            • $D < 0$: Tidak memotong sumbu-X
+                        </div>
+                    </div>
+                `,
+                examples: [
+                    {
+                        q: "Tentukan titik puncak dan sumbu simetri dari fungsi kuadrat $f(x) = x^2 - 6x + 5$!",
+                        a: "<strong>Jawaban & Pembahasan:</strong><br>• $a = 1, b = -6, c = 5$<br>• Sumbu simetri $h = -\\frac{-6}{2(1)} = 3$<br>• $k = f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$<br>Maka Puncak $= (3, -4)$."
+                    }
+                ],
+                quiz: {
+                    easy: {
+                        q: "Sumbu simetri dari grafik fungsi kuadrat $f(x) = x^2 - 8x + 12$ adalah...",
+                        opts: ["x = 4", "x = -4", "x = 8", "x = 2"],
+                        ans: 0,
+                        expl: "$x = -\\frac{b}{2a} = -\\frac{-8}{2(1)} = 4$."
+                    },
+                    medium: {
+                        q: "Jika grafik $f(x) = ax^2 + 4x + 1$ menyinggung sumbu-X, maka nilai $a$ adalah...",
+                        opts: ["4", "2", "1", "8"],
+                        ans: 0,
+                        expl: "Menyinggung sumbu-X berarti $D = 0 \\implies b^2 - 4ac = 0 \\implies 4^2 - 4(a)(1) = 0 \\implies 16 = 4a \\implies a = 4$."
+                    },
+                    hard: {
+                        q: "Persamaan fungsi kuadrat yang memiliki titik puncak $(2, -1)$ dan melalui titik $(0, 3)$ adalah...",
+                        opts: ["f(x) = (x - 2)² - 1", "f(x) = x² - 4x + 3", "f(x) = 2x² - 8x + 7", "f(x) = x² + 4x - 1"],
+                        ans: 1,
+                        expl: "Gunakan bentuk puncak $y = a(x-h)^2 + k \\implies y = a(x-2)^2 - 1$. Substitusi $(0,3) \\implies 3 = a(0-2)^2 - 1 \\implies 3 = 4a - 1 \\implies 4a = 4 \\implies a = 1$. Maka $y = 1(x^2 - 4x + 4) - 1 = x^2 - 4x + 3$."
+                    }
+                }
+            }
+        ];
+
+        // TRACKING USER ANSWERS
+        const userProgress = {};
+
+        // INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNavigation();
+            renderSubtopics();
+            initQuadraticChart();
+            runCompositeMachine();
+        });
+
+        // RENDER SIDEBAR TOC
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktopNavList');
+            const mobileNav = document.getElementById('mobileNavList');
+            let html = '';
+
+            subtopicsData.forEach((st) => {
+                html += `
+                    <a href="#subtopic-${st.id}" onclick="toggleMobileMenu(true)" 
+                       class="flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-600 transition group">
+                        <span class="w-6 h-6 rounded-lg bg-slate-100 group-hover:bg-brand-100 group-hover:text-brand-600 flex items-center justify-center text-[10px] text-slate-500 font-bold">
+                            ${st.num}
+                        </span>
+                        <span class="truncate">${st.title}</span>
+                    </a>
+                `;
+            });
+
+            desktopNav.innerHTML = html;
+            mobileNav.innerHTML = html;
+        }
+
+        // RENDER ALL SUBTOPIC CARDS
+        function renderSubtopics() {
+            const container = document.getElementById('subtopicsContainer');
+            let html = '';
+
+            subtopicsData.forEach((st) => {
+                html += `
+                    <section id="subtopic-${st.id}" class="subtopic-card bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm hover:shadow-md transition">
+                        <!-- Header -->
+                        <div class="flex items-start justify-between border-b border-slate-100 pb-4 mb-6">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 text-xl shadow-sm">
+                                    <i class="fa-solid ${st.icon}"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-brand-600 tracking-wider uppercase">Subtopik ${st.num}</span>
+                                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${st.title}</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theory -->
+                        <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed mb-6">
+                            ${st.theory}
+                        </div>
+
+                        <!-- Solved Examples -->
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 mb-8">
+                            <h3 class="font-bold text-slate-800 text-xs sm:text-sm mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i> Contoh Soal & Pembahasan
+                            </h3>
+                            ${st.examples.map(ex => `
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-2 shadow-xs">
+                                    <p class="font-semibold text-slate-900">${ex.q}</p>
+                                    <div class="text-slate-600 bg-slate-50 p-3 rounded-lg border-l-2 border-brand-500 font-mono text-xs leading-relaxed">
+                                        ${ex.a}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Interactive Practice Section with Levels -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-pen-to-square text-brand-600"></i> Latihan Soal Mandiri
+                                </h3>
+                                <span class="text-xs text-slate-400">Pilih Tingkat Kesulitan</span>
+                            </div>
+
+                            <!-- Level Tabs -->
+                            <div class="flex space-x-2 border-b border-slate-100 pb-3 mb-4">
+                                <button onclick="switchLevel('${st.id}', 'easy')" id="tab-${st.id}-easy" class="level-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-xs">
+                                    Level 1: Mudah
+                                </button>
+                                <button onclick="switchLevel('${st.id}', 'medium')" id="tab-${st.id}-medium" class="level-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                                    Level 2: Sedang
+                                </button>
+                                <button onclick="switchLevel('${st.id}', 'hard')" id="tab-${st.id}-hard" class="level-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                                    Level 3: HOTS / Hard
+                                </button>
+                            </div>
+
+                            <!-- Quiz Content Container -->
+                            <div id="quiz-container-${st.id}">
+                                ${renderQuizCard(st.id, 'easy', st.quiz.easy)}
+                            </div>
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // RENDER SINGLE QUIZ CARD
+        function renderQuizCard(stId, level, quizData) {
+            return `
+                <div class="space-y-4">
+                    <p class="font-semibold text-slate-800 text-xs sm:text-sm">${quizData.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${quizData.opts.map((opt, idx) => `
+                            <button onclick="checkAnswer('${stId}', '${level}', ${idx}, ${quizData.ans})" 
+                                    class="quiz-opt-${stId}-${level} text-left px-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-700 hover:border-brand-500 hover:bg-brand-50/50 transition flex items-center justify-between">
+                                <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                                <i class="fa-regular fa-circle text-slate-300 opt-icon"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${stId}-${level}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `;
+        }
+
+        // SWITCH LEVEL TABS
+        function switchLevel(stId, level) {
+            const st = subtopicsData.find(s => s.id === stId);
+            if (!st) return;
+
+            ['easy', 'medium', 'hard'].forEach(l => {
+                const btn = document.getElementById(`tab-${stId}-${l}`);
+                if (l === level) {
+                    btn.className = "level-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-xs";
+                } else {
+                    btn.className = "level-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+            });
+
+            const container = document.getElementById(`quiz-container-${stId}`);
+            container.innerHTML = renderQuizCard(stId, level, st.quiz[level]);
+            renderMathInElement(container);
+        }
+
+        // CHECK QUIZ ANSWER
+        function checkAnswer(stId, level, selectedIdx, correctIdx) {
+            const key = `${stId}-${level}`;
+            const st = subtopicsData.find(s => s.id === stId);
+            const quizData = st.quiz[level];
+            const feedbackEl = document.getElementById(`feedback-${stId}-${level}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${stId}-${level}`);
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const icon = btn.querySelector('.opt-icon');
+                if (idx === correctIdx) {
+                    btn.className = "text-left px-4 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-xs font-bold flex items-center justify-between";
+                    icon.className = "fa-solid fa-circle-check text-emerald-600";
+                } else if (idx === selectedIdx) {
+                    btn.className = "text-left px-4 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs flex items-center justify-between";
+                    icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                }
+            });
+
+            if (selectedIdx === correctIdx) {
+                if (!userProgress[key]) {
+                    userProgress[key] = true;
+                    updateGlobalScore();
+                }
+                feedbackEl.className = "p-3 rounded-xl text-xs bg-emerald-100 text-emerald-900 border border-emerald-200 block";
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-check mr-1"></i> Benar sekali!</strong> ${quizData.expl}`;
+                showToast("Jawaban Benar! +1 Skor", "success");
+            } else {
+                feedbackEl.className = "p-3 rounded-xl text-xs bg-rose-100 text-rose-900 border border-rose-200 block";
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-xmark mr-1"></i> Kurang Tepat!</strong> ${quizData.expl}`;
+                showToast("Jawaban Kurang Tepat", "error");
+            }
+            renderMathInElement(feedbackEl);
+        }
+
+        function updateGlobalScore() {
+            const count = Object.keys(userProgress).length;
+            document.getElementById('globalScore').innerText = count;
+        }
+
+        // CHART.JS QUADRATIC LAB
+        let quadChart = null;
+        function initQuadraticChart() {
+            const ctx = document.getElementById('quadraticChart').getContext('2d');
+            quadChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'f(x)',
+                        data: [],
+                        borderColor: '#0284c7',
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: '#e2e8f0' } },
+                        y: { grid: { color: '#e2e8f0' } }
+                    }
+                }
+            });
+            updateQuadraticLab();
+        }
+
+        function updateQuadraticLab() {
+            const a = parseFloat(document.getElementById('sliderA').value);
+            const b = parseFloat(document.getElementById('sliderB').value);
+            const c = parseFloat(document.getElementById('sliderC').value);
+
+            document.getElementById('valA').innerText = a;
+            document.getElementById('valB').innerText = b;
+            document.getElementById('valC').innerText = c;
+
+            const h = -b / (2 * (a === 0 ? 0.001 : a));
+            const disc = (b * b) - (4 * a * c);
+            const k = -disc / (4 * (a === 0 ? 0.001 : a));
+
+            document.getElementById('labVertex').innerText = `(${h.toFixed(1)}, ${k.toFixed(1)})`;
+            document.getElementById('labDisc').innerText = disc;
+
+            const labels = [];
+            const data = [];
+            for (let x = -6; x <= 6; x += 0.5) {
+                labels.push(x.toFixed(1));
+                data.push((a * x * x) + (b * x) + c);
+            }
+
+            quadChart.data.labels = labels;
+            quadChart.data.datasets[0].data = data;
+            quadChart.update();
+        }
+
+        // COMPOSITE MACHINE SIMULATOR
+        function runCompositeMachine() {
+            const valX = parseFloat(document.getElementById('compInputX').value) || 0;
+            const valG = (2 * valX) + 1; // g(x) = 2x + 1
+            const valF = (valG * valG) - 3; // f(u) = u^2 - 3
+
+            document.getElementById('compStepX').innerText = valX;
+            document.getElementById('compStepG').innerText = valG;
+            document.getElementById('compStepF').innerText = valF;
+
+            document.getElementById('compMathDetail').innerHTML = `
+                1. g(${valX}) = 2(${valX}) + 1 = ${valG}<br>
+                2. f(${valG}) = (${valG})² - 3 = ${valF}
+            `;
+            renderMathInElement(document.getElementById('compMathDetail'));
+        }
+
+        // UTILITIES
+        function filterSubtopics() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.subtopic-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobileMenu');
+            if (forceClose || !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            } else {
+                menu.classList.remove('hidden');
+            }
+        }
+
+        function openCheatSheet() {
+            document.getElementById('cheatSheetModal').classList.remove('hidden');
+        }
+
+        function closeCheatSheet() {
+            document.getElementById('cheatSheetModal').classList.add('hidden');
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            const message = document.getElementById('toastMessage');
+
+            message.innerText = msg;
+            if (type === 'success') {
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+            } else {
+                icon.className = "fa-solid fa-circle-xmark text-rose-400 text-lg";
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
